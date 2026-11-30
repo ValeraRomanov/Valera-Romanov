@@ -1,13 +1,13 @@
-from decorators import is_positive
+from decorators import is_positive          # Імпортуємо наш декоратор із сусіднього файлу decorators.py
 
 
-@is_positive
-def get_balance(income, expense):
-    """Обчислює різницю між доходом та витратами."""
-    return income - expense
+@is_positive                       # Застосовуємо декоратор: тепер get_balance пропускатиме свій результат через is_positive
+def get_balance(income, expense):           # Звичайна функція, яка приймає дохід (income) та витрати (expense)
+    """Обчислює різницю між доходом та витратами."""        # Опис функції
+    return income - expense           # Рахує різницю і віддає число (наприклад, 300 або -300)
 
 
-if __name__ == "__main__":
-    print(get_balance(500, 200))   # 300 більший за 0 -> поверне True
-    print(get_balance(100, 400))   # -300 менший за 0 -> поверне False
-    print(get_balance(250, 250))   # 0 не більший за 0 -> поверне False
+if __name__ == "__main__":            # Перевіряємо, що файл запущено напряму (точка входу)
+    print(get_balance(500, 200))         # 500 - 200 = 300. Декоратор бачить 300, перевіряє (300 > 0) і друкує True
+    print(get_balance(100, 400))         # 100 - 400 = -300. Декоратор бачить -300, перевіряє (-300 > 0) і друкує False
+    print(get_balance(250, 250))         # 250 - 250 = 0. Декоратор бачить 0, перевіряє (0 > 0) і друкує False
