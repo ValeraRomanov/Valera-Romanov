@@ -1,11 +1,11 @@
-from functools import wraps
+from functools import wraps       # Імпортуємо інструмент, щоб декоратор не "ламав" ім'я та опис оригінальної функції
 
 
-def is_positive(func):
-    """Повертає True, якщо результат функції більший за 0, інакше False."""
-    @wraps(func)
-    def wrapper(*args, **kwargs):
-        result = func(*args, **kwargs)
-        return result > 0
+def is_positive(func):         # Створюємо декоратор is_positive; він приймає функцію (func), яку треба обгорнути
+    """Повертає True, якщо результат функції більший за 0, інакше False."""         # Короткий опис роботи декоратора
+    @wraps(func)                # Зберігаємо оригінальне ім'я (__name__) та документацію (__doc__) функції func
+    def wrapper(*args, **kwargs):              # Створюємо функцію-обгортку; *args і **kwargs приймають будь-які аргументи
+        result = func(*args, **kwargs)             # Викликаємо оригінальну функцію з її аргументами і зберігаємо результат у result
+        return result > 0                  # Перевіряємо, чи result більший за 0: якщо так — поверне True, якщо ні — False
 
-    return wrapper
+    return wrapper                  # Повертаємо готову функцію-обгортку замість старої функції
